@@ -60,7 +60,7 @@ async function emitFile(
   const host: CompilerHost = program.host;
   const filePath = join(emitterOutputDir ?? "", file.path);
   const isJson = /\.json$/gi.test(filePath);
-  const isSourceCode = /\.(ts|js)$/gi.test(filePath);
+  const isSourceCode = /\.(m|c)?(ts|js)$/gi.test(filePath);
   const microsoftHeader = isAzureFlavor ? `// Copyright (c) Microsoft Corporation.\n` : "";
   const licenseHeader = `${microsoftHeader}// Licensed under the MIT License.\n`;
   let prettierFileContent = file.content;
